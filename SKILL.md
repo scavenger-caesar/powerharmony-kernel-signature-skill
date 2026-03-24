@@ -1,5 +1,5 @@
 ---
-name: 电鸿认证linux-kernel加签
+name: kernel-signature
 description: 为 hispark_hi3519dv500 板卡制作电鸿认证 linux-kernel 加签镜像（uImage-fdt）。当用户提到"kernel 加签"、"制作加签镜像"、"电鸿认证 kernel"、"uImage-fdt"、"hispark_hi3519dv500 kernel 签名"等场景时，请主动使用此 skill，即使用户没有明确说出"加签"这个词。
 ---
 
