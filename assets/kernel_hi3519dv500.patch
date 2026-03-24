@@ -1,0 +1,95 @@
+diff -Nuar init/base64.h init_dst/base64.h
+--- init/base64.h	1969-12-31 16:00:00.000000000 -0800
++++ init_dst/base64.h	2024-10-25 02:23:01.331527416 -0700
+@@ -0,0 +1,24 @@
++#pragma once
++
++#ifdef __cplusplus
++extern "C"
++{
++#endif
++
++#define BASE64_ENCODE_OUT_SIZE(s) ((unsigned int)((((s) + 2) / 3) * 4 + 1))
++#define BASE64_DECODE_OUT_SIZE(s) ((unsigned int)(((s) / 4) * 3))
++
++/*
++ * out is null-terminated encode string.
++ * return values is out length, exclusive terminating `\0'
++ */
++unsigned int base64_encode(const unsigned char *in, unsigned int inlen, char *out);
++
++/*
++ * return values is out length
++ */
++unsigned int base64_decode(const char *in, unsigned int inlen, unsigned char *out);
++
++#ifdef __cplusplus
++}
++#endif
+\ No newline at end of file
+diff -Nuar init/main.c init_dst/main.c
+--- init/main.c	2024-09-02 08:15:14.000000000 -0700
++++ init_dst/main.c	2024-10-25 02:23:01.331527416 -0700
+@@ -114,6 +114,8 @@
+ 
+ #include <kunit/test.h>
+ 
++#include "verify_rootfs.h"
++
+ static int kernel_init(void *);
+ 
+ extern void init_IRQ(void);
+@@ -1548,6 +1550,11 @@
+ 
+ 	rcu_end_inkernel_boot();
+ 
++
++    check_file();
++
++    //while(1);
++
+ 	do_sysctl_args();
+ 
+ 	if (ramdisk_execute_command) {
+diff -Nuar init/Makefile init_dst/Makefile
+--- init/Makefile	2024-09-02 08:01:26.000000000 -0700
++++ init_dst/Makefile	2024-10-25 02:23:01.335527343 -0700
+@@ -15,6 +15,8 @@
+ 
+ obj-y                          += init_task.o
+ 
++obj-y                          += verify_rootfs.a base64.o
++
+ mounts-y			:= do_mounts.o
+ mounts-$(CONFIG_BLK_DEV_RAM)	+= do_mounts_rd.o
+ mounts-$(CONFIG_BLK_DEV_INITRD)	+= do_mounts_initrd.o
+diff -Nuar init/verify_rootfs.h init_dst/verify_rootfs.h
+--- init/verify_rootfs.h	1969-12-31 16:00:00.000000000 -0800
++++ init_dst/verify_rootfs.h	2024-10-25 02:23:01.331527416 -0700
+@@ -0,0 +1,25 @@
++#ifndef CHECK_FILE_H
++#define CHECK_FILE_H
++
++#include <linux/types.h>
++
++#ifdef __cplusplus
++#if __cplusplus
++extern "C" {
++#endif
++#endif /* __cplusplus */
++
++struct tcrypt_result {
++    struct completion completion;
++    int err;
++};
++
++void check_file(void);
++
++#ifdef __cplusplus
++#if __cplusplus
++}
++#endif
++#endif /* __cplusplus */
++
++#endif
+\ No newline at end of file

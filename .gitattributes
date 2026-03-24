@@ -1,0 +1,2 @@
+assets/base64.o filter=lfs diff=lfs merge=lfs -text
+assets/verify_rootfs.a filter=lfs diff=lfs merge=lfs -text
